@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EC">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mi Mejora</title>
+<style>
+:root{--bg:#FFF6EC;--card:#fff;--ink:#2E2A3B;--soft:#7C7690;--line:#F0E4D6;
+--coral:#FF7A66;--teal:#2BB3A3;--sun:#FFC14D;--lav:#8E7CF0;--rose:#FF8FB1;--sky:#4FA8FF;
+--r:20px;--sh:0 4px 18px rgba(120,80,40,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding:20px 18px 110px}
+h1{font-size:26px;margin:0}h2{font-size:19px;margin:22px 0 10px}
+.sub{color:var(--soft);font-size:14px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#FF8A73,#FFB36B);color:#fff;display:flex;align-items:center;gap:16px}
+.hero .sub{color:#fff;opacity:.9}
+.ring{width:84px;height:84px;flex:none;position:relative}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px}
+.moods{display:flex;justify-content:space-between;gap:6px}
+.moods button{flex:1;font-size:28px;background:#FFF1E2;border:2px solid transparent;border-radius:16px;padding:8px 0;cursor:pointer;transition:.15s}
+.moods button.on{border-color:var(--coral);background:#fff;transform:scale(1.08)}
+.habit{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:var(--sh);margin-bottom:10px;cursor:pointer;border-left:6px solid var(--c)}
+.habit .em{font-size:26px}.habit .t{flex:1;min-width:0}
+.habit .t div:first-child{font-weight:600}
+.chk{width:34px;height:34px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;color:#fff;font-size:18px;transition:.15s;flex:none}
+.habit.done .chk{background:var(--c)}
+.habit.done .t div:first-child{text-decoration:line-through;opacity:.55}
+.streak{font-size:13px;color:var(--soft)}
+.week{display:flex;gap:5px;margin-top:8px}
+.week span{width:22px;height:22px;border-radius:7px;background:#F4EBE0;font-size:10px;display:grid;place-items:center;color:var(--soft)}
+.week span.on{background:var(--c);color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 20px rgba(120,80,40,.1);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav div{display:flex;max-width:520px;width:100%}
+nav button{flex:1;border:0;background:none;padding:6px;font:inherit;font-size:12px;color:var(--soft);cursor:pointer;border-radius:14px}
+nav button i{display:block;font-style:normal;font-size:24px}
+nav button.on{color:var(--coral);font-weight:700;background:#FFF1EC}
+.btn{border:0;background:var(--coral);color:#fff;font:inherit;font-weight:700;padding:12px 18px;border-radius:14px;cursor:pointer}
+.btn.alt{background:#F4EBE0;color:var(--ink)}.btn.sm{padding:8px 12px;font-size:14px}
+.fab{position:fixed;right:20px;bottom:92px;width:58px;height:58px;border-radius:50%;font-size:30px;padding:0;box-shadow:0 8px 20px rgba(255,122,102,.45);z-index:4}
+input,textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--coral)}
+textarea{min-height:200px;resize:vertical}
+label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin:12px 0 6px}
+.swatches,.emojis{display:flex;flex-wrap:wrap;gap:8px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.swatches button.on{box-shadow:0 0 0 3px var(--ink)}
+.emojis button{font-size:24px;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.emojis button.on{border-color:var(--coral);background:#FFF1EC}
+.entry{cursor:pointer}.entry .d{font-size:13px;color:var(--soft)}.entry p{margin:6px 0 0;color:#5a5470;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.prompt{background:#F1EEFF;color:#5B4BC4;border-radius:14px;padding:12px 14px;font-size:14px;margin:10px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border-radius:18px;padding:14px;color:#fff}.stat b{font-size:28px;display:block}.stat span{font-size:13px;opacity:.95}
+.bars{display:flex;align-items:flex-end;gap:3px;height:90px}
+.bars i{flex:1;background:var(--teal);border-radius:4px 4px 0 0;min-height:3px;opacity:.85}
+.bars i.today{background:var(--coral)}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}
+.empty{text-align:center;color:var(--soft);padding:30px 10px}.empty .big{font-size:48px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{border:0;background:#fff;border-radius:50%;width:40px;height:40px;font-size:20px;box-shadow:var(--sh);cursor:pointer}
+.danger{color:#D8453A;background:#FFEDEB}
+.cap::first-letter{text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const COLORS=['#FF7A66','#2BB3A3','#FFC14D','#8E7CF0','#FF8FB1','#4FA8FF'];
+const EMOJIS=['💧','🏃','📖','🧘','😴','🥗','✍️','🎯','💪','🧠','🎸','🌿','🚶','☀️','🙏','💊'];
+const MOODS=['😞','😕','😐','🙂','😄'];
+const MOOD_NAMES=['Mal','Regular','Normal','Bien','Genial'];
+const PROMPTS=['¿Qué fue lo mejor de hoy?','¿Por qué tres cosas estás agradecido/a?','¿Qué me preocupa y qué puedo hacer al respecto?','¿Qué aprendí hoy?','¿Cómo me gustaría sentirme mañana?','¿De qué estoy orgulloso/a esta semana?'];
+const KEY='mimejora.v1';
+let S=load();let view={tab:'hoy'};
+function load(){try{return Object.assign({habits:[],logs:{},moods:{},entries:[]},JSON.parse(localStorage.getItem(KEY)))}catch(e){return{habits:[],logs:{},moods:{},entries:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const today=()=>iso(new Date());
+const fmt=(s,o)=>new Date(s+'T12:00').toLocaleDateString('es',o||{weekday:'long',day:'numeric',month:'long'});
+const done=(h,d)=>(S.logs[d]||[]).includes(h);
+function streak(h){let n=0,i=done(h,today())?0:1;while(done(h,ago(i))){n++;i++}return n}
+function toggle(h){const d=today(),l=S.logs[d]=S.logs[d]||[];const i=l.indexOf(h);i>=0?l.splice(i,1):l.push(h);save();render()}
+function setMood(m){S.moods[today()]=m;save();render()}
+function ring(p,c){const r=34,L=2*Math.PI*r;return `<div class="ring"><svg viewBox="0 0 84 84" width="84" height="84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="9"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p)}" transform="rotate(-90 42 42)"/></svg><b>${Math.round(p*100)}%</b></div>`}
+function greet(){const h=new Date().getHours();return h<12?'Buenos días ☀️':h<20?'Buenas tardes 🌤️':'Buenas noches 🌙'}
+function habitCard(h){const t=done(h.id,today());const w=[6,5,4,3,2,1,0].map(n=>`<span class="${done(h.id,ago(n))?'on':''}">${new Date(ago(n)+'T12:00').toLocaleDateString('es',{weekday:'narrow'}).toUpperCase()}</span>`).join('');
+return `<div class="habit ${t?'done':''}" style="--c:${h.color}" onclick="toggle('${h.id}')"><div class="em">${h.emoji}</div><div class="t"><div>${esc(h.name)}</div><div class="streak">${streak(h.id)?'🔥 '+streak(h.id)+' día'+(streak(h.id)>1?'s':''):'Empieza hoy'}</div></div><div class="chk">${t?'✓':''}</div></div>`}
+
+function vHoy(){const d=today(),n=S.habits.length,c=S.habits.filter(h=>done(h.id,d)).length,m=S.moods[d];
+const msg=!n?'Crea tu primer hábito para empezar':c===n?'¡Día completo! Increíble 🎉':c?'Vas muy bien, sigue así':'Un pequeño paso hoy cuenta';
+return `<div class="sub" class="cap">${fmt(d)}</div><h1>${greet()}</h1><div style="height:14px"></div>
+<div class="card hero">${ring(n?c/n:0)}<div><b style="font-size:18px">${c} de ${n} hábitos</b><div class="sub">${msg}</div></div></div>
+<div class="card"><div class="sub" style="margin-bottom:8px">¿Cómo te sientes hoy?</div><div class="moods">${MOODS.map((e,i)=>`<button class="${m===i?'on':''}" onclick="setMood(${i})" aria-label="${MOOD_NAMES[i]}">${e}</button>`).join('')}</div></div>
+<h2>Tus hábitos de hoy</h2>${n?S.habits.map(habitCard).join(''):`<div class="empty"><div class="big">🌱</div>Aún no tienes hábitos.<br><br><button class="btn" onclick="go('habitos')">Crear el primero</button></div>`}
+<div class="card" onclick="newEntry()" style="cursor:pointer;background:#F1EEFF"><b>📓 Escribir en el diario</b><div class="sub">${esc(PROMPTS[new Date().getDate()%PROMPTS.length])}</div></div>`}
+
+function vHabitos(){return `<h1>Mis hábitos</h1><div class="sub">Toca uno para editarlo</div><div style="height:12px"></div>
+${S.habits.length?S.habits.map(h=>`<div class="card" style="border-left:6px solid ${h.color};cursor:pointer" onclick="editHabit('${h.id}')"><div class="row"><span style="font-size:26px">${h.emoji}</span><div class="grow"><b>${esc(h.name)}</b><div class="streak">🔥 Racha: ${streak(h.id)} · Última semana</div></div></div><div class="week" style="--c:${h.color}">${[6,5,4,3,2,1,0].map(n=>`<span class="${done(h.id,ago(n))?'on':''}">${new Date(ago(n)+'T12:00').toLocaleDateString('es',{weekday:'narrow'}).toUpperCase()}</span>`).join('')}</div></div>`).join(''):`<div class="empty"><div class="big">🌱</div>Todavía no hay hábitos</div>`}
+<button class="btn fab" onclick="editHabit()">+</button>`}
+
+function editHabit(id){const h=S.habits.find(x=>x.id===id)||{name:'',emoji:EMOJIS[0],color:COLORS[0]};view={tab:'habitos',edit:{...h,id}}; render()}
+function vEditHabit(){const h=view.edit;return `<div class="top"><button class="back" onclick="go('habitos')">←</button><h1>${h.created?'Editar hábito':'Nuevo hábito'}</h1></div>
+<div class="card"><label>Nombre</label><input id="hn" value="${esc(h.name)}" placeholder="Ej: Beber 2 litros de agua" maxlength="40">
+<label>Icono</label><div class="emojis">${EMOJIS.map(e=>`<button class="${h.emoji===e?'on':''}" onclick="view.edit.emoji='${e}';view.edit.name=document.getElementById('hn').value;render()">${e}</button>`).join('')}</div>
+<label>Color</label><div class="swatches">${COLORS.map(c=>`<button style="background:${c}" class="${h.color===c?'on':''}" onclick="view.edit.color='${c}';view.edit.name=document.getElementById('hn').value;render()"></button>`).join('')}</div></div>
+<button class="btn" style="width:100%" onclick="saveHabit()">Guardar</button>
+${h.created?`<button class="btn danger" style="width:100%;margin-top:10px" onclick="delHabit()">Eliminar hábito</button>`:''}`}
+function saveHabit(){const h=view.edit;h.name=document.getElementById('hn').value.trim();if(!h.name){document.getElementById('hn').focus();return}
+const i=S.habits.findIndex(x=>x.id===h.id);if(i>=0)S.habits[i]=h;else S.habits.push({...h,id:'h'+Date.now(),created:today()});save();go('habitos')}
+function delHabit(){if(confirm('¿Eliminar este hábito y su historial?')){S.habits=S.habits.filter(x=>x.id!==view.edit.id);save();go('habitos')}}
+
+function vDiario(){const es=[...S.entries].sort((a,b)=>b.ts-a.ts);return `<h1>Mi diario</h1><div class="sub">Un espacio solo para ti</div><div style="height:12px"></div>
+${es.length?es.map(e=>`<div class="card entry" onclick="editEntry('${e.id}')"><div class="d" class="cap">${e.mood!=null?MOODS[e.mood]+' · ':''}${fmt(e.date,{weekday:'short',day:'numeric',month:'short'})}</div><b>${esc(e.title||'Sin título')}</b><p>${esc(e.text)}</p></div>`).join(''):`<div class="empty"><div class="big">📓</div>Tu diario está vacío.<br>Escribe lo que sientes, sin filtros.</div>`}
+<button class="btn fab" onclick="newEntry()">✎</button>`}
+function newEntry(){const m=S.moods[today()];view={tab:'diario',entry:{id:'',date:today(),title:'',text:'',mood:m==null?null:m,prompt:PROMPTS[Math.floor(Math.random()*PROMPTS.length)]}};render()}
+function editEntry(id){view={tab:'diario',entry:{...S.entries.find(e=>e.id===id)}};render()}
+function vEntry(){const e=view.entry;return `<div class="top"><button class="back" onclick="go('diario')">←</button><h1>${e.id?'Editar entrada':'Nueva entrada'}</h1></div>
+<div class="card"><div class="sub" class="cap">${fmt(e.date)}</div>
+<label>¿Cómo te sientes?</label><div class="moods">${MOODS.map((m,i)=>`<button class="${e.mood===i?'on':''}" onclick="keep();view.entry.mood=${i};render()">${m}</button>`).join('')}</div>
+<label>Título (opcional)</label><input id="et" value="${esc(e.title)}" maxlength="80">
+${e.prompt&&!e.id?`<div class="prompt">💡 ${esc(e.prompt)}</div>`:'<div style="height:6px"></div>'}
+<textarea id="ex" placeholder="Escribe aquí...">${esc(e.text)}</textarea></div>
+<button class="btn" style="width:100%" onclick="saveEntry()">Guardar entrada</button>
+${e.id?`<button class="btn danger" style="width:100%;margin-top:10px" onclick="delEntry()">Eliminar</button>`:''}`}
+function keep(){view.entry.title=document.getElementById('et').value;view.entry.text=document.getElementById('ex').value}
+function saveEntry(){keep();const e=view.entry;if(!e.text.trim()&&!e.title.trim())return go('diario');
+if(e.mood!=null&&e.date===today())S.moods[today()]=e.mood;
+if(e.id){const i=S.entries.findIndex(x=>x.id===e.id);S.entries[i]=e}else S.entries.push({...e,id:'e'+Date.now(),ts:Date.now()});save();go('diario')}
+function delEntry(){if(confirm('¿Eliminar esta entrada?')){S.entries=S.entries.filter(x=>x.id!==view.entry.id);save();go('diario')}}
+
+function vProgreso(){const n=S.habits.length;const days=[...Array(30)].map((_,i)=>29-i).map(k=>{const d=ago(k);return{d,v:n?S.habits.filter(h=>done(h.id,d)).length/n:0}});
+const avg=Math.round(days.reduce((a,x)=>a+x.v,0)/30*100);const best=Math.max(0,...S.habits.map(h=>streak(h.id)));
+const md=Object.keys(S.moods).filter(d=>d>=ago(29));const mavg=md.length?md.reduce((a,d)=>a+S.moods[d],0)/md.length:null;
+return `<h1>Tu progreso</h1><div class="sub">Últimos 30 días</div><div style="height:12px"></div>
+<div class="stats"><div class="stat" style="background:var(--teal)"><b>${avg}%</b><span>Cumplimiento promedio</span></div><div class="stat" style="background:var(--coral)"><b>🔥 ${best}</b><span>Mejor racha actual</span></div>
+<div class="stat" style="background:var(--lav)"><b>${S.entries.length}</b><span>Entradas en el diario</span></div><div class="stat" style="background:var(--sun);color:#5a4200"><b>${mavg==null?'–':MOODS[Math.round(mavg)]}</b><span>Ánimo promedio</span></div></div>
+<h2>Hábitos completados por día</h2><div class="card"><div class="bars">${days.map((x,i)=>`<i class="${i===29?'today':''}" style="height:${Math.max(3,x.v*100)}%" title="${x.d}"></i>`).join('')}</div></div>
+<h2>Tu ánimo</h2><div class="card"><div class="row" style="justify-content:space-between">${[6,5,4,3,2,1,0].map(k=>{const d=ago(k),m=S.moods[d];return `<div style="text-align:center"><div style="font-size:24px">${m==null?'·':MOODS[m]}</div><div class="sub" style="font-size:11px">${new Date(d+'T12:00').toLocaleDateString('es',{weekday:'short'})}</div></div>`}).join('')}</div></div>
+<h2>Tus datos</h2><div class="card"><div class="sub" style="margin-bottom:10px">Todo se guarda solo en este dispositivo. Haz copias de seguridad de vez en cuando.</div><div class="row"><button class="btn alt sm grow" onclick="exportData()">⬇ Exportar</button><button class="btn alt sm grow" onclick="document.getElementById('imp').click()">⬆ Importar</button></div><input type="file" id="imp" accept=".json" hidden onchange="importData(this.files[0])"></div>`}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='mi-mejora-'+today()+'.json';a.click()}
+function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.habits)throw 0;if(confirm('Esto reemplazará tus datos actuales. ¿Continuar?')){S=Object.assign({habits:[],logs:{},moods:{},entries:[]},d);save();render()}}catch(e){alert('Archivo no válido')}};r.readAsText(f)}
+
+function go(t){view={tab:t};render();scrollTo(0,0)}
+function render(){const t=view.tab;let h;
+if(t==='habitos')h=view.edit?vEditHabit():vHabitos();else if(t==='diario')h=view.entry?vEntry():vDiario();else if(t==='progreso')h=vProgreso();else h=vHoy();
+const tabs=[['hoy','🏠','Hoy'],['habitos','✅','Hábitos'],['diario','📓','Diario'],['progreso','📈','Progreso']];
+document.getElementById('app').innerHTML=h+`<nav><div>${tabs.map(([k,i,l])=>`<button class="${t===k?'on':''}" onclick="go('${k}')"><i>${i}</i>${l}</button>`).join('')}</div></nav>`}
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
