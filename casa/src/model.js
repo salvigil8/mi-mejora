@@ -8,15 +8,18 @@ const r10 = v => Math.round(v * 10);
    son paredes interiores, los de 1 sola son exteriores. Las puertas abren hueco. */
 function buildWalls(fid) {
   const units = new Map();
-  const add = (o, line, pos) => { const k = o + ',' + line + ',' + pos; units.set(k, (units.get(k) || 0) + 1); };
-  for (const r of D.rooms.filter(r => r.floor === fid)) {
+  const add = (o, line, pos, r) => { const k = o + ',' + line + ',' + pos; if (!units.has(k)) units.set(k, []); units.get(k).push(r); };
+  for (const r of D.rooms.filter(r => r.floor === fid && !r.exterior)) {
     const x0 = r10(r.x), y0 = r10(r.y), x1 = r10(r.x + r.w), y1 = r10(r.y + r.h);
-    for (let i = x0; i < x1; i++) { add('h', y0, i); add('h', y1, i); }
-    for (let j = y0; j < y1; j++) { add('v', x0, j); add('v', x1, j); }
+    for (let i = x0; i < x1; i++) { add('h', y0, i, r); add('h', y1, i, r); }
+    for (let j = y0; j < y1; j++) { add('v', x0, j, r); add('v', x1, j, r); }
   }
   const doors = D.doors.filter(d => d.floor === fid);
   const groups = new Map();
-  for (const [k, c] of units) {
+  const share = (a, b) => (a.grupo || []).some(g => (b.grupo || []).includes(g));
+  for (const [k, rs] of units) {
+    if (rs.length === 2 && share(rs[0], rs[1])) continue;   // ambiente abierto: sin pared
+    const c = rs.length;
     const [o, line, pos] = k.split(','); const L = +line, P = +pos;
     const mid = (P + 0.5) / 10, fixed = L / 10;
     let door = null;
@@ -49,6 +52,7 @@ function buildWalls(fid) {
 }
 export const WALLS = Object.fromEntries(D.floors.map(f => [f.id, buildWalls(f.id)]));
 
+const inAnyRoom = (fid, x, y) => D.rooms.some(r => r.floor === fid && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
 export const roomAt = (fid, x, y) => D.rooms.find(r => r.floor === fid && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
 
 /* ───────── Señal Wi-Fi ─────────
@@ -123,13 +127,14 @@ export function heatColor(dbm) {
 }
 
 /** Mapa de calor de un piso: mejor señal entre todos los emisores. */
-export function heat(fid, band, devs, res = 0.2) {
+export function heat(fid, band, devs, res = 0.25) {
   const W = Math.ceil(D.footprint.w / res), H = Math.ceil(D.footprint.h / res);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H);
   const emit = devs.filter(isWifi);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const x = (i + 0.5) * res, y = (j + 0.5) * res;
+    if (!inAnyRoom(fid, x, y)) continue;
     let best = -200;
     for (const d of emit) { const v = rssi(d, x, y, fid, band); if (v > best) best = v; }
     const [r, g, b] = heatColor(best), o = (j * W + i) * 4;
