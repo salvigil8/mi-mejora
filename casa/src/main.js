@@ -22,12 +22,12 @@ const v2 = createView2D($('#v2d'), {
   select: id => { st.sel = id; panelDevices(); },
   move: (id, x, y) => { const d = devices.find(d => d.id === id); d.x = x; d.y = y; recompute(); v2.updateDynamic(); syncInputs(); panelProbe(); },
   moved: () => { save(); panelDevices(); },
-  probe: (fid, x, y) => { st.probe = probe(devices, fid, x, y, st.band); v2.updateDynamic(); panelProbe(); if (st.view === '3d') v3.build(); }
+  probe: (fid, x, y) => { st.probe = probe(devices, fid, x, y, st.band); v2.updateDynamic(); panelProbe(); if (st.view === '3d' || st.view === 'fp') v3.build(); }
 });
 const v3 = createView3D($('#v3d'), { st: () => st, devices: () => devices, heats: () => heats });
 
 function refresh() {
-  recompute(); v2.render(); if (st.view === '3d') v3.build();
+  recompute(); v2.render(); if (st.view === '3d' || st.view === 'fp') v3.build();
   panelDevices(); panelProbe(); panelPending(); toolbar();
 }
 
@@ -38,7 +38,7 @@ function seg(id, opts, cur, onpick) {
   el.onclick = e => { const b = e.target.closest('button'); if (b) onpick(b.dataset.v); };
 }
 function toolbar() {
-  seg('#sg-view', [['2d', '2D'], ['3d', '3D']], st.view, v => { st.view = v; showView(); toolbar(); });
+  seg('#sg-view', [['2d', '2D'], ['3d', '3D'], ['fp', 'Recorrido']], st.view, v => { st.view = v; showView(); toolbar(); });
   seg('#sg-floor', [['ambos', 'Ambos pisos'], ['pb', 'Planta baja'], ['pa', 'Planta alta']], st.floor, v => { st.floor = v; refresh(); });
   seg('#sg-band', Object.entries(BANDS).map(([k, b]) => [k, b.nombre]), st.band, v => { st.band = v; refresh(); });
   seg('#sg-walls', [['bajas', 'Paredes bajas'], ['altas', 'Paredes altas']], st.paredes, v => { st.paredes = v; v3.build(); toolbar(); });
@@ -49,8 +49,9 @@ $('#layers').onchange = e => { const k = e.target.dataset.l; if (!k) return; st.
 $('#explode').oninput = e => { st.explode = +e.target.value; v3.build(); };
 function showView() {
   $('#v2d').style.display = st.view === '2d' ? '' : 'none';
-  $('#v3d').style.display = st.view === '3d' ? '' : 'none';
-  v3.setVisible(st.view === '3d'); if (st.view === '3d') v3.build();
+  const is3 = st.view === '3d' || st.view === 'fp';
+  $('#v3d').style.display = is3 ? '' : 'none';
+  v3.setVisible(is3); v3.setFP(st.view === 'fp'); if (st.view === '3d' || st.view === 'fp') v3.build();
 }
 
 /* ─────────── panel: dispositivos ─────────── */

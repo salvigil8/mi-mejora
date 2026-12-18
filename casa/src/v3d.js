@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import D from './data.js';
-import { WALLS, isWifi } from './model.js';
+import { WALLS, isWifi, inStairs } from './model.js';
 
 const FCOL = { sofa: 0xcdbfae, mesa: 0xc9a77f, mueble: 0xa98467, tv: 0x1c1c22, silla: 0xb88a5a, mesada: 0xd9d4cc, heladera: 0xc7ccd3, electro: 0xe8eef2, inodoro: 0xf4f4f4, cajas: 0xcaa66b, bici: 0x8a8f99, cama: 0x9db8e0, biombo: 0xc49a5a, jacuzzi: 0xf7f7f7, ropa: 0x8a7a9a, lavamanos: 0xf1f1f1 };
 
@@ -29,7 +29,7 @@ export function createView3D(root, api) {
   const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(-8, 18, 12); scene.add(sun);
 
   let content = new THREE.Group(); scene.add(content);
-  let rings = [], visible = false, running = false;
+  let rings = [], visible = false, running = false, fp = false;
   const cx = D.footprint.w / 2, cz = D.footprint.h / 2;
   const X = x => x - cx, Z = y => y - cz;
   const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
@@ -39,15 +39,15 @@ export function createView3D(root, api) {
     scene.remove(content);
     content.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.(); });
     content = new THREE.Group(); scene.add(content); rings = [];
-    const st = api.st(), L = st.layers, devs = api.devices(), H = api.heats();
-    const show = st.floor === 'ambos' ? D.floors.map(f => f.id) : [st.floor];
-    const full = st.paredes === 'altas';
+    const st = api.st(), L = fp ? { ...st.layers, etiquetas: false } : st.layers, devs = api.devices(), H = api.heats();
+    const show = (fp || st.floor === 'ambos') ? D.floors.map(f => f.id) : [st.floor];
+    const full = fp || st.paredes === 'altas';
 
     // suelo exterior
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), mat(0xF3ECE0)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.3; content.add(ground);
 
     for (const f of D.floors.filter(f => show.includes(f.id))) {
-      const g = new THREE.Group(); g.position.y = f.z + (f.id === 'pa' ? st.explode : 0); content.add(g);
+      const g = new THREE.Group(); g.position.y = f.z + (f.id === 'pa' && !fp ? st.explode : 0); content.add(g);
       const WH = full ? f.alto : 1.25;
 
       // pisos por habitación (en PA el hueco de escalera queda abierto)
@@ -129,18 +129,100 @@ export function createView3D(root, api) {
   }
   const FL = id => D.floors.find(f => f.id === id);
 
+
+  /* ───── recorrido en primera persona ───── */
+  const EYE = 1.65, R = 0.25, FZ = D.floors[1].z;
+  const P = { x: 8.45, y: 15.9, yaw: 0, pitch: 0, h: 0, base: 0 };
+  const keys = {}; let hud = null;
+  const floorAt = h => (h > FZ / 2 ? 'pa' : 'pb');
+  const inRooms = (fid, x, y) => D.rooms.some(r => r.floor === fid && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+  function blocked(x, y, fid) {
+    if (!inRooms(fid, x, y)) return true;
+    for (const w of WALLS[fid]) {
+      if (w.door && !w.door.cierra) continue;
+      const t = (w.ext ? 0.18 : 0.12) / 2 + R;
+      if (x > Math.min(w.x1, w.x2) - t && x < Math.max(w.x1, w.x2) + t && y > Math.min(w.y1, w.y2) - t && y < Math.max(w.y1, w.y2) + t) return true;
+    }
+    return false;
+  }
+  function stairH(x, y) {
+    const s = D.stairs[0], L = s.h - 1.0;
+    if (y > s.y + L) return FZ / 2;
+    const f = Math.min(1, Math.max(0, (y - s.y) / L));
+    return x < s.x + s.w / 2 ? f * FZ / 2 : FZ / 2 + (1 - f) * FZ / 2;
+  }
+  function fpStep(dt) {
+    const sp = (keys.shift ? 3.2 : 1.6) * dt, tr = 1.8 * dt;
+    if (keys.arrowleft || keys.q) P.yaw += tr; if (keys.arrowright || keys.e) P.yaw -= tr;
+    const f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0), r = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+    const dx = (-Math.sin(P.yaw) * f + Math.cos(P.yaw) * r) * sp, dy = (-Math.cos(P.yaw) * f - Math.sin(P.yaw) * r) * sp;
+    const fid = floorAt(P.h);
+    if (!blocked(P.x + dx, P.y, fid)) P.x += dx;
+    if (!blocked(P.x, P.y + dy, fid)) P.y += dy;
+    if (inStairs(P.x, P.y)) P.h = stairH(P.x, P.y); else P.h = P.h > FZ / 2 ? FZ : 0;
+    P.h = Math.min(FZ, Math.max(0, P.h));
+    camera.position.set(X(P.x), P.h + EYE, Z(P.y));
+    camera.rotation.set(P.pitch, P.yaw, 0, 'YXZ');
+  }
+  function dist() {
+    const fid = floorAt(P.h); let d = 0; const ux = -Math.sin(P.yaw), uy = -Math.cos(P.yaw);
+    while (d < 30 && !blocked(P.x + ux * (d + R), P.y + uy * (d + R), fid)) d += 0.05;
+    return d + R;
+  }
+  function updHud() {
+    if (!hud) return;
+    const fid = floorAt(P.h), r = D.rooms.find(r => r.floor === fid && P.x >= r.x && P.x <= r.x + r.w && P.y >= r.y && P.y <= r.y + r.h);
+    hud.querySelector('.fp-i').innerHTML = `<b>${r?.name || (inStairs(P.x, P.y) ? 'Escalera' : '—')}</b> · ${fid === 'pa' ? 'Planta alta' : 'Planta baja'}<br>Pared de enfrente: <b>${dist().toFixed(1)} m</b> · techo ${D.floors[0].alto.toFixed(1)} m · ojos ${EYE} m`;
+  }
+  function mkHud() {
+    hud = document.createElement('div'); hud.className = 'fp-hud';
+    hud.innerHTML = `<div class="fp-i"></div><div class="fp-h">Mové: W A S D o flechas · Shift corre · arrastrá para mirar</div>
+      <select class="fp-go"><option value="">Ir a…</option>${D.rooms.filter(r => !r.exterior || r.id === 'pb_por').filter(r => r.name).map(r => `<option value="${r.id}">${r.floor === 'pa' ? 'PA' : 'PB'} · ${r.name}</option>`).join('')}</select>
+      <div class="fp-pad"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button><button data-k="q">⟲</button><button data-k="e">⟳</button></div>`;
+    root.appendChild(hud);
+    hud.querySelector('.fp-go').onchange = e => {
+      const r = D.rooms.find(r => r.id === e.target.value); if (!r) return;
+      P.x = r.x + r.w / 2; P.y = r.y + r.h / 2; P.h = r.floor === 'pa' ? FZ : 0; e.target.value = ''; e.target.blur();
+    };
+    hud.querySelectorAll('.fp-pad button').forEach(b => {
+      const k = b.dataset.k, on = e => { e.preventDefault(); keys[k] = true; }, off = () => { keys[k] = false; };
+      b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off);
+    });
+  }
+  addEventListener('keydown', e => { if (fp && visible && !/select|input/i.test(e.target.tagName)) { keys[e.key.toLowerCase()] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); } });
+  addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  let drag = null;
+  renderer.domElement.addEventListener('pointerdown', e => { if (fp) drag = { x: e.clientX, y: e.clientY }; });
+  addEventListener('pointerup', () => { drag = null; });
+  addEventListener('pointermove', e => {
+    if (!fp || !drag) return;
+    P.yaw -= (e.clientX - drag.x) * 0.005; P.pitch = Math.max(-1.2, Math.min(1.2, P.pitch - (e.clientY - drag.y) * 0.004));
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  function setFP(on) {
+    if (fp === on) return; fp = on; controls.enabled = !on;
+    if (on) {
+      camera.fov = 70; if (!hud) mkHud(); hud.style.display = '';
+    } else {
+      camera.fov = 42; camera.rotation.set(0, 0, 0); camera.position.set(0, 13, 16); controls.target.set(0, 1.6, 0); controls.update();
+      if (hud) hud.style.display = 'none';
+    }
+    camera.updateProjectionMatrix(); build();
+  }
+  let last = 0, hc = 0;
   function resize() { const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   new ResizeObserver(resize).observe(root);
 
   function tick(t) {
     if (!visible) { running = false; return; }
+    if (fp) { const dt = Math.min(0.1, (t - last) / 1000 || 0); fpStep(dt); if (++hc % 6 === 0) updHud(); } last = t;
     for (const r of rings) {
       const p = ((t / 1000) * 0.3 + r.userData.ph) % 1;
       r.scale.setScalar(.3 + p * 7); r.material.opacity = .55 * (1 - p);
     }
-    controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
+    if (!fp) controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
   }
   function setVisible(v) { visible = v; if (v) { resize(); if (!running) { running = true; requestAnimationFrame(tick); } } }
 
-  return { build, setVisible, resize };
+  return { build, setVisible, resize, setFP };
 }

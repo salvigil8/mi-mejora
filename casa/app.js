@@ -29,12 +29,12 @@
       { id: "pb_dep", floor: "pb", name: "Dep\xF3sito", x: 15.1, y: 9.2, w: 2.8, h: 2.1, estado: "visto", color: "#F6EBDD" },
       { id: "pb_liv2", floor: "pb", name: "Primer living", x: 0.3, y: 9.2, w: 6.7, h: 5.6, estado: "visto", color: "#F3E9F7" },
       { id: "pb_hal", floor: "pb", name: "Hall", x: 7, y: 9.2, w: 2.9, h: 4.3, estado: "visto", grupo: ["hall"], color: "#FBEBD3" },
-      { id: "pb_hae", floor: "pb", name: "Hall", x: 9.9, y: 9.2, w: 1.4, h: 3.3, estado: "visto", grupo: ["hall"], color: "#FBEBD3" },
-      { id: "pb_pas", floor: "pb", name: "Pasillo", x: 11.3, y: 10, w: 2.4, h: 1.3, estado: "visto", grupo: ["hall"], color: "#F3EEE8" },
+      { id: "pb_hae", floor: "pb", name: "Hall", x: 9.9, y: 9.2, w: 2.6, h: 3.3, estado: "visto", grupo: ["hall"], color: "#FBEBD3" },
+      { id: "pb_pas", floor: "pb", name: "Pasillo", x: 12.5, y: 10, w: 1.2, h: 1.3, estado: "visto", grupo: ["hall"], color: "#F3EEE8" },
       { id: "pb_por", floor: "pb", name: "Porch", x: 7, y: 13.5, w: 2.9, h: 2.9, estado: "visto", exterior: true, color: "#EFE6D8" },
-      { id: "pb_e1", floor: "pb", name: "Escalera", x: 9.9, y: 12.5, w: 1.4, h: 2.3, estado: "visto", grupo: ["esc"], color: "#F0E4D6" },
+      { id: "pb_e1", floor: "pb", name: "Escalera", x: 9.9, y: 12.5, w: 2.6, h: 2.3, estado: "visto", grupo: ["esc"], color: "#F0E4D6" },
       { id: "pb_e2", floor: "pb", name: "", x: 9.9, y: 14.8, w: 2.6, h: 1.6, estado: "visto", grupo: ["esc"], color: "#F0E4D6" },
-      { id: "pb_ban", floor: "pb", name: "Ba\xF1o", x: 11.3, y: 11.3, w: 2.4, h: 3.5, estado: "visto", color: "#E6F4EC" },
+      { id: "pb_ban", floor: "pb", name: "Ba\xF1o", x: 12.5, y: 11.3, w: 1.2, h: 3.5, estado: "visto", color: "#E6F4EC" },
       { id: "pb_esc", floor: "pb", name: "Escritorio (cuarto de Baby)", x: 13.7, y: 11.3, w: 4.2, h: 3.5, estado: "visto", color: "#FDE9EF" },
       // ───────── PLANTA ALTA ─────────
       { id: "pa_bg", floor: "pa", name: "Ba\xF1o grande (jacuzzi)", x: 4.3, y: 4.4, w: 3.7, h: 4.9, estado: "visto", color: "#E6F4EC" },
@@ -58,7 +58,7 @@
       { id: "a_dbl", floor: "pb", x: 8.6, y: 9.2, o: "h", w: 1.6, estado: "arco", nombre: "Puerta doble hall \u2194 cocina-comedor" },
       { id: "a_liv2", floor: "pb", x: 7, y: 10.4, o: "v", w: 2.4, estado: "arco", nombre: "Hall \u2194 primer living" },
       { id: "a_esc", floor: "pb", x: 10.6, y: 12.5, o: "h", w: 1.2, estado: "arco", nombre: "Hall \u2194 escalera" },
-      { id: "d_ban", floor: "pb", x: 12.4, y: 11.3, o: "h", w: 0.8, estado: "abierta", swing: 1, nombre: "Ba\xF1o" },
+      { id: "d_ban", floor: "pb", x: 12.6, y: 11.3, o: "h", w: 0.8, estado: "abierta", swing: 1, nombre: "Ba\xF1o" },
       { id: "d_esc", floor: "pb", x: 14.4, y: 11.3, o: "h", w: 0.8, estado: "abierta", swing: 1, nombre: "Escritorio (cuarto de Baby)" },
       { id: "d_lav", floor: "pb", x: 15.1, y: 8.6, o: "v", w: 0.8, estado: "abierta", swing: 1, nombre: "Lavadero (junto a la heladera)" },
       { id: "d_lav2", floor: "pb", x: 17, y: 9.2, o: "h", w: 0.8, estado: "abierta", swing: -1, nombre: "Lavadero \u2194 dep\xF3sito" },
@@ -104,8 +104,8 @@
       // lavadero / depósito / baño / escritorio
       { floor: "pb", tipo: "electro", label: "Lavarropas", x: 16, y: 5.8, w: 0.6, d: 0.6, h: 0.85 },
       { floor: "pb", tipo: "cajas", label: "Estante", x: 17.3, y: 9.5, w: 0.5, d: 1.6, h: 1.8 },
-      { floor: "pb", tipo: "lavamanos", label: "Lavamanos", x: 11.4, y: 11.9, w: 0.5, d: 0.9, h: 0.85 },
-      { floor: "pb", tipo: "inodoro", label: "Inodoro", x: 12.9, y: 13.6, w: 0.4, d: 0.6, h: 0.4 },
+      { floor: "pb", tipo: "lavamanos", label: "Lavamanos", x: 12.55, y: 12, w: 0.4, d: 0.8, h: 0.85 },
+      { floor: "pb", tipo: "inodoro", label: "Inodoro", x: 13.2, y: 13.7, w: 0.4, d: 0.6, h: 0.4 },
       { floor: "pb", tipo: "cajas", label: "Colch\xF3n / cajas", x: 15.8, y: 12, w: 1.9, d: 0.9, h: 0.9 },
       // hall
       { floor: "pb", tipo: "biombo", label: "Biombo", x: 6.85, y: 9.8, w: 0.1, d: 1.8, h: 1.7 },
@@ -30469,7 +30469,7 @@ void main() {
     scene.add(sun);
     let content = new Group();
     scene.add(content);
-    let rings = [], visible = false, running = false;
+    let rings = [], visible = false, running = false, fp = false;
     const cx = data_default.footprint.w / 2, cz = data_default.footprint.h / 2;
     const X = (x) => x - cx, Z = (y) => y - cz;
     const mat = (c, o = {}) => new MeshLambertMaterial({ color: c, ...o });
@@ -30488,16 +30488,16 @@ void main() {
       content = new Group();
       scene.add(content);
       rings = [];
-      const st2 = api.st(), L = st2.layers, devs = api.devices(), H = api.heats();
-      const show = st2.floor === "ambos" ? data_default.floors.map((f) => f.id) : [st2.floor];
-      const full = st2.paredes === "altas";
+      const st2 = api.st(), L = fp ? { ...st2.layers, etiquetas: false } : st2.layers, devs = api.devices(), H = api.heats();
+      const show = fp || st2.floor === "ambos" ? data_default.floors.map((f) => f.id) : [st2.floor];
+      const full = fp || st2.paredes === "altas";
       const ground = new Mesh(new PlaneGeometry(40, 40), mat(15985888));
       ground.rotation.x = -Math.PI / 2;
       ground.position.y = -0.3;
       content.add(ground);
       for (const f of data_default.floors.filter((f2) => show.includes(f2.id))) {
         const g = new Group();
-        g.position.y = f.z + (f.id === "pa" ? st2.explode : 0);
+        g.position.y = f.z + (f.id === "pa" && !fp ? st2.explode : 0);
         content.add(g);
         const WH = full ? f.alto : 1.25;
         for (const r of data_default.rooms.filter((r2) => r2.floor === f.id)) {
@@ -30600,6 +30600,124 @@ void main() {
       }
     }
     const FL2 = (id) => data_default.floors.find((f) => f.id === id);
+    const EYE = 1.65, R = 0.25, FZ = data_default.floors[1].z;
+    const P = { x: 8.45, y: 15.9, yaw: 0, pitch: 0, h: 0, base: 0 };
+    const keys = {};
+    let hud = null;
+    const floorAt = (h) => h > FZ / 2 ? "pa" : "pb";
+    const inRooms = (fid, x, y) => data_default.rooms.some((r) => r.floor === fid && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+    function blocked(x, y, fid) {
+      if (!inRooms(fid, x, y)) return true;
+      for (const w of WALLS[fid]) {
+        if (w.door && !w.door.cierra) continue;
+        const t = (w.ext ? 0.18 : 0.12) / 2 + R;
+        if (x > Math.min(w.x1, w.x2) - t && x < Math.max(w.x1, w.x2) + t && y > Math.min(w.y1, w.y2) - t && y < Math.max(w.y1, w.y2) + t) return true;
+      }
+      return false;
+    }
+    function stairH(x, y) {
+      const s = data_default.stairs[0], L = s.h - 1;
+      if (y > s.y + L) return FZ / 2;
+      const f = Math.min(1, Math.max(0, (y - s.y) / L));
+      return x < s.x + s.w / 2 ? f * FZ / 2 : FZ / 2 + (1 - f) * FZ / 2;
+    }
+    function fpStep(dt) {
+      const sp = (keys.shift ? 3.2 : 1.6) * dt, tr = 1.8 * dt;
+      if (keys.arrowleft || keys.q) P.yaw += tr;
+      if (keys.arrowright || keys.e) P.yaw -= tr;
+      const f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0), r = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+      const dx = (-Math.sin(P.yaw) * f + Math.cos(P.yaw) * r) * sp, dy = (-Math.cos(P.yaw) * f - Math.sin(P.yaw) * r) * sp;
+      const fid = floorAt(P.h);
+      if (!blocked(P.x + dx, P.y, fid)) P.x += dx;
+      if (!blocked(P.x, P.y + dy, fid)) P.y += dy;
+      if (inStairs(P.x, P.y)) P.h = stairH(P.x, P.y);
+      else P.h = P.h > FZ / 2 ? FZ : 0;
+      P.h = Math.min(FZ, Math.max(0, P.h));
+      camera.position.set(X(P.x), P.h + EYE, Z(P.y));
+      camera.rotation.set(P.pitch, P.yaw, 0, "YXZ");
+    }
+    function dist() {
+      const fid = floorAt(P.h);
+      let d = 0;
+      const ux = -Math.sin(P.yaw), uy = -Math.cos(P.yaw);
+      while (d < 30 && !blocked(P.x + ux * (d + R), P.y + uy * (d + R), fid)) d += 0.05;
+      return d + R;
+    }
+    function updHud() {
+      if (!hud) return;
+      const fid = floorAt(P.h), r = data_default.rooms.find((r2) => r2.floor === fid && P.x >= r2.x && P.x <= r2.x + r2.w && P.y >= r2.y && P.y <= r2.y + r2.h);
+      hud.querySelector(".fp-i").innerHTML = `<b>${r?.name || (inStairs(P.x, P.y) ? "Escalera" : "\u2014")}</b> \xB7 ${fid === "pa" ? "Planta alta" : "Planta baja"}<br>Pared de enfrente: <b>${dist().toFixed(1)} m</b> \xB7 techo ${data_default.floors[0].alto.toFixed(1)} m \xB7 ojos ${EYE} m`;
+    }
+    function mkHud() {
+      hud = document.createElement("div");
+      hud.className = "fp-hud";
+      hud.innerHTML = `<div class="fp-i"></div><div class="fp-h">Mov\xE9: W A S D o flechas \xB7 Shift corre \xB7 arrastr\xE1 para mirar</div>
+      <select class="fp-go"><option value="">Ir a\u2026</option>${data_default.rooms.filter((r) => !r.exterior || r.id === "pb_por").filter((r) => r.name).map((r) => `<option value="${r.id}">${r.floor === "pa" ? "PA" : "PB"} \xB7 ${r.name}</option>`).join("")}</select>
+      <div class="fp-pad"><button data-k="w">\u25B2</button><button data-k="a">\u25C0</button><button data-k="s">\u25BC</button><button data-k="d">\u25B6</button><button data-k="q">\u27F2</button><button data-k="e">\u27F3</button></div>`;
+      root.appendChild(hud);
+      hud.querySelector(".fp-go").onchange = (e) => {
+        const r = data_default.rooms.find((r2) => r2.id === e.target.value);
+        if (!r) return;
+        P.x = r.x + r.w / 2;
+        P.y = r.y + r.h / 2;
+        P.h = r.floor === "pa" ? FZ : 0;
+        e.target.value = "";
+        e.target.blur();
+      };
+      hud.querySelectorAll(".fp-pad button").forEach((b) => {
+        const k = b.dataset.k, on = (e) => {
+          e.preventDefault();
+          keys[k] = true;
+        }, off = () => {
+          keys[k] = false;
+        };
+        b.addEventListener("pointerdown", on);
+        b.addEventListener("pointerup", off);
+        b.addEventListener("pointerleave", off);
+      });
+    }
+    addEventListener("keydown", (e) => {
+      if (fp && visible && !/select|input/i.test(e.target.tagName)) {
+        keys[e.key.toLowerCase()] = true;
+        if (e.key.startsWith("Arrow")) e.preventDefault();
+      }
+    });
+    addEventListener("keyup", (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+    let drag = null;
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      if (fp) drag = { x: e.clientX, y: e.clientY };
+    });
+    addEventListener("pointerup", () => {
+      drag = null;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!fp || !drag) return;
+      P.yaw -= (e.clientX - drag.x) * 5e-3;
+      P.pitch = Math.max(-1.2, Math.min(1.2, P.pitch - (e.clientY - drag.y) * 4e-3));
+      drag = { x: e.clientX, y: e.clientY };
+    });
+    function setFP(on) {
+      if (fp === on) return;
+      fp = on;
+      controls.enabled = !on;
+      if (on) {
+        camera.fov = 70;
+        if (!hud) mkHud();
+        hud.style.display = "";
+      } else {
+        camera.fov = 42;
+        camera.rotation.set(0, 0, 0);
+        camera.position.set(0, 13, 16);
+        controls.target.set(0, 1.6, 0);
+        controls.update();
+        if (hud) hud.style.display = "none";
+      }
+      camera.updateProjectionMatrix();
+      build();
+    }
+    let last = 0, hc = 0;
     function resize() {
       const w = root.clientWidth, h = root.clientHeight;
       if (!w || !h) return;
@@ -30613,12 +30731,18 @@ void main() {
         running = false;
         return;
       }
+      if (fp) {
+        const dt = Math.min(0.1, (t - last) / 1e3 || 0);
+        fpStep(dt);
+        if (++hc % 6 === 0) updHud();
+      }
+      last = t;
       for (const r of rings) {
         const p = (t / 1e3 * 0.3 + r.userData.ph) % 1;
         r.scale.setScalar(0.3 + p * 7);
         r.material.opacity = 0.55 * (1 - p);
       }
-      controls.update();
+      if (!fp) controls.update();
       renderer.render(scene, camera);
       requestAnimationFrame(tick);
     }
@@ -30632,7 +30756,7 @@ void main() {
         }
       }
     }
-    return { build, setVisible, resize };
+    return { build, setVisible, resize, setFP };
   }
 
   // src/main.js
@@ -30693,14 +30817,14 @@ void main() {
       st.probe = probe(devices, fid, x, y, st.band);
       v2.updateDynamic();
       panelProbe();
-      if (st.view === "3d") v3.build();
+      if (st.view === "3d" || st.view === "fp") v3.build();
     }
   });
   var v3 = createView3D($("#v3d"), { st: () => st, devices: () => devices, heats: () => heats });
   function refresh() {
     recompute();
     v2.render();
-    if (st.view === "3d") v3.build();
+    if (st.view === "3d" || st.view === "fp") v3.build();
     panelDevices();
     panelProbe();
     panelPending();
@@ -30716,7 +30840,7 @@ void main() {
     };
   }
   function toolbar() {
-    seg("#sg-view", [["2d", "2D"], ["3d", "3D"]], st.view, (v) => {
+    seg("#sg-view", [["2d", "2D"], ["3d", "3D"], ["fp", "Recorrido"]], st.view, (v) => {
       st.view = v;
       showView();
       toolbar();
@@ -30749,9 +30873,11 @@ void main() {
   };
   function showView() {
     $("#v2d").style.display = st.view === "2d" ? "" : "none";
-    $("#v3d").style.display = st.view === "3d" ? "" : "none";
-    v3.setVisible(st.view === "3d");
-    if (st.view === "3d") v3.build();
+    const is3 = st.view === "3d" || st.view === "fp";
+    $("#v3d").style.display = is3 ? "" : "none";
+    v3.setVisible(is3);
+    v3.setFP(st.view === "fp");
+    if (st.view === "3d" || st.view === "fp") v3.build();
   }
   var ICON = { router: "Router", repetidor: "Repetidor", ap: "Access point", otro: "Otro" };
   function panelDevices() {
