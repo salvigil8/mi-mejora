@@ -114,9 +114,9 @@ function panelProbe() {
 /* ─────────── panel: pendientes ─────────── */
 function panelPending() {
   const f = n => D.floors.find(x => x.id === n).nombre;
-  const rows = D.rooms.filter(r => r.estado !== 'visto').map(r => {
+  const rows = D.rooms.filter(r => r.estado !== 'visto' || r.tentativa).map(r => {
     const door = D.doors.find(d => d.cierra === r.id);
-    const tag = { sin_recorrer: 'puerta cerrada', parcial: 'visto a medias', sin_mapear: 'sin mapear' }[r.estado];
+    const tag = r.estado === 'sin_recorrer' ? 'puerta cerrada' : r.estado === 'sin_mapear' ? 'sin mapear' : r.estado === 'parcial' ? 'visto a medias' : 'ubicación a confirmar';
     return `<li><b>${esc(r.name)}</b> <span class="sub">· ${f(r.floor)} · ${tag}</span></li>`;
   });
   $('#pending').innerHTML = rows.join('');

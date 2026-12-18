@@ -3,7 +3,7 @@ import { WALLS, isWifi } from './model.js';
 
 const COL = {
   sofa: '#cdbfae', mesa: '#c9a77f', mueble: '#a98467', tv: '#2b2b33', silla: '#b88a5a', mesada: '#d9d4cc',
-  heladera: '#c7ccd3', electro: '#e8eef2', inodoro: '#f4f4f4', cajas: '#caa66b', bici: '#8a8f99', cama: '#9db8e0'
+  heladera: '#c7ccd3', electro: '#e8eef2', inodoro: '#f4f4f4', cajas: '#caa66b', bici: '#8a8f99', cama: '#9db8e0', biombo: '#c49a5a', jacuzzi: '#f7f7f7', ropa: '#8a7a9a', lavamanos: '#f1f1f1'
 };
 const DEV = { router: ['#2E2A3B', '#fff', 'R'], repetidor: ['#fff', '#2BB3A3', 'r'], ap: ['#fff', '#8E7CF0', 'AP'], otro: ['#FFC14D', '#2E2A3B', '•'] };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -34,6 +34,7 @@ export function createView2D(root, api) {
       s += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${fill}"/>`;
     }
     if (L.senal) s += `<image id="heat-${fid}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" opacity=".72" style="pointer-events:none"/>`;
+    for (const r of rooms) if (r.tentativa) s += `<rect x="${r.x + .06}" y="${r.y + .06}" width="${r.w - .12}" height="${r.h - .12}" fill="none" stroke="#e0902b" stroke-width=".05" stroke-dasharray=".2 .12" style="pointer-events:none"/>`;
     // escalera
     for (const t of D.stairs) {
       const n = 10; s += `<g opacity=".55">`;
@@ -66,7 +67,7 @@ export function createView2D(root, api) {
     // etiquetas
     if (L.etiquetas) for (const r of rooms) {
       const fs = r.w < 2.5 ? .24 : .3, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-      const lines = r.estado === 'sin_recorrer' ? [r.name, 'sin recorrer'] : r.estado === 'parcial' ? [r.name, '(parcial)'] : [r.name];
+      const lines = [r.name]; if (r.estado === 'sin_recorrer') lines.push('sin recorrer'); else if (r.estado === 'parcial') lines.push('(parcial)'); if (r.tentativa) lines.push('ubicación tentativa');
       s += `<text font-size="${fs}" text-anchor="middle" fill="#2E2A3B" style="pointer-events:none;font-weight:600" paint-order="stroke" stroke="#ffffffb0" stroke-width=".07">` +
            lines.map((t, i) => `<tspan x="${cx}" y="${cy + (i - (lines.length - 1) / 2) * fs * 1.15 + fs * .35}"${i ? ' font-weight="400" font-size=".2"' : ''}>${esc(t)}</tspan>`).join('') + `</text>`;
     }

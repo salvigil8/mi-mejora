@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import D from './data.js';
 import { WALLS, isWifi } from './model.js';
 
-const FCOL = { sofa: 0xcdbfae, mesa: 0xc9a77f, mueble: 0xa98467, tv: 0x1c1c22, silla: 0xb88a5a, mesada: 0xd9d4cc, heladera: 0xc7ccd3, electro: 0xe8eef2, inodoro: 0xf4f4f4, cajas: 0xcaa66b, bici: 0x8a8f99, cama: 0x9db8e0 };
+const FCOL = { sofa: 0xcdbfae, mesa: 0xc9a77f, mueble: 0xa98467, tv: 0x1c1c22, silla: 0xb88a5a, mesada: 0xd9d4cc, heladera: 0xc7ccd3, electro: 0xe8eef2, inodoro: 0xf4f4f4, cajas: 0xcaa66b, bici: 0x8a8f99, cama: 0x9db8e0, biombo: 0xc49a5a, jacuzzi: 0xf7f7f7, ropa: 0x8a7a9a, lavamanos: 0xf1f1f1 };
 
 function label(text, sub, color = '#2E2A3B') {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
@@ -57,7 +57,7 @@ export function createView3D(root, api) {
         const col = unk ? 0xb9aee0 : nm ? 0xdadada : new THREE.Color(r.color || '#eee').multiplyScalar(0.96).getHex();
         g.add(box(r.w - 0.01, 0.2, r.h - 0.01, mat(col, unk || nm ? { transparent: true, opacity: 0.75 } : {}), X(r.x + r.w / 2), -0.1, Z(r.y + r.h / 2)));
         if (L.etiquetas) {
-          const sp = label(r.name, unk ? 'sin recorrer' : r.estado === 'parcial' ? '(parcial)' : '', unk ? '#5a4a99' : '#2E2A3B');
+          const sp = label(r.name, unk ? 'sin recorrer' : r.tentativa ? 'ubicación tentativa' : r.estado === 'parcial' ? '(parcial)' : '', unk ? '#5a4a99' : '#2E2A3B');
           sp.position.set(X(r.x + r.w / 2), 0.35, Z(r.y + r.h / 2)); const k = Math.min(1, r.w / 3); sp.scale.multiplyScalar(Math.max(.55, k)); g.add(sp);
         }
       }
