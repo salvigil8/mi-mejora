@@ -132,7 +132,7 @@ export function createView3D(root, api) {
 
   /* ───── recorrido en primera persona ───── */
   const EYE = 1.65, R = 0.25, FZ = D.floors[1].z;
-  const P = { x: 8.45, y: 15.9, yaw: 0, pitch: 0, h: 0, base: 0 };
+  const P = { x: 7.2, y: 12.9, yaw: 0, pitch: 0, h: 0, base: 0 };
   const keys = {}; let hud = null;
   const floorAt = h => (h > FZ / 2 ? 'pa' : 'pb');
   const inRooms = (fid, x, y) => D.rooms.some(r => r.floor === fid && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
