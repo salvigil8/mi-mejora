@@ -25,7 +25,7 @@ export function createView2D(root, api) {
     const st = api.st(), L = st.layers, { w, h } = D.footprint;
     const rooms = D.rooms.filter(r => r.floor === fid);
     let s = `<svg viewBox="-0.6 -0.6 ${w + 1.2} ${h + 1.2}" data-floor="${fid}" xmlns="http://www.w3.org/2000/svg">`;
-    s += `<defs><pattern id="hatch-${fid}" width=".3" height=".3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".3" height=".3" fill="#ece7f7"/><line x1="0" y1="0" x2="0" y2=".3" stroke="#b9aee0" stroke-width=".09"/></pattern>` +
+    s += `<defs><marker id="arr" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0,0L4,2L0,4z" fill="#8b6b4a"/></marker><pattern id="hatch-${fid}" width=".3" height=".3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".3" height=".3" fill="#ece7f7"/><line x1="0" y1="0" x2="0" y2=".3" stroke="#b9aee0" stroke-width=".09"/></pattern>` +
           `<pattern id="hatch2-${fid}" width=".3" height=".3" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width=".3" height=".3" fill="#f4f4f4"/><line x1="0" y1="0" x2="0" y2=".3" stroke="#d6d6d6" stroke-width=".06"/></pattern></defs>`;
     s += `<rect x="-0.6" y="-0.6" width="${w + 1.2}" height="${h + 1.2}" fill="#FBF7F1"/>`;
     // habitaciones
@@ -35,11 +35,13 @@ export function createView2D(root, api) {
     }
     if (L.senal) s += `<image id="heat-${fid}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" opacity=".72" style="pointer-events:none"/>`;
     for (const r of rooms) if (r.tentativa) s += `<rect x="${r.x + .06}" y="${r.y + .06}" width="${r.w - .12}" height="${r.h - .12}" fill="none" stroke="#e0902b" stroke-width=".05" stroke-dasharray=".2 .12" style="pointer-events:none"/>`;
-    // escalera
+    // escalera en U (dos tramos + descanso en el lado de la calle)
     for (const t of D.stairs) {
-      const n = 10; s += `<g opacity=".55">`;
-      for (let i = 0; i <= n; i++) { const yy = t.y + t.h * i / n; s += `<line x1="${t.x + .15}" y1="${yy}" x2="${t.x + t.w - .15}" y2="${yy}" stroke="#8b6b4a" stroke-width=".03"/>`; }
-      s += `</g>`;
+      const n = 8, L = t.h - 1.0, hw = t.w / 2;
+      s += `<g opacity=".7" stroke="#8b6b4a" stroke-width=".035"><rect x="${t.x + .1}" y="${t.y + .1}" width="${t.w - .2}" height="${t.h - .2}" fill="none"/><line x1="${t.x + hw}" y1="${t.y + .1}" x2="${t.x + hw}" y2="${t.y + L}"/>`;
+      for (let i = 1; i < n; i++) { const yy = t.y + .1 + (L - .1) * i / n; s += `<line x1="${t.x + .1}" y1="${yy}" x2="${t.x + t.w - .1}" y2="${yy}"/>`; }
+      s += `<line x1="${t.x + .1}" y1="${t.y + L}" x2="${t.x + t.w - .1}" y2="${t.y + L}"/></g>`;
+      s += `<path d="M${t.x + hw / 2},${t.y + .4} L${t.x + hw / 2},${t.y + L + .35} Q${t.x + hw},${t.y + t.h - .15} ${t.x + hw * 1.5},${t.y + L + .35} L${t.x + hw * 1.5},${t.y + .5}" fill="none" stroke="#8b6b4a" stroke-width=".05" marker-end="url(#arr)" opacity=".8"/>`;
     }
     // muebles
     if (L.muebles) for (const f of D.furniture.filter(f => f.floor === fid)) {

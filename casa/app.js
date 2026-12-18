@@ -7,112 +7,121 @@
       fuente: "video del recorrido (2:30)",
       nota: "Borrador: medidas estimadas, orden de ambientes inferido del recorrido."
     },
-    footprint: { w: 9, h: 13 },
-    // huella total de la casa
+    footprint: { w: 13, h: 10 },
+    // la casa es ANCHA (izq-der) y poco profunda
     floors: [
       { id: "pb", nombre: "Planta baja", z: 0, alto: 2.6 },
       { id: "pa", nombre: "Planta alta", z: 2.8, alto: 2.6 }
     ],
-    // hueco de escalera (la señal lo atraviesa con menos pérdida que la losa)
-    stairs: [{ id: "esc", x: 7, y: 10, w: 2, h: 3, desde: "pb", hasta: "pa" }],
-    // La calle está ABAJO. Entrás por la puerta negra (sur), das unos pasos al frente:
-    // a la IZQUIERDA el living (y detrás comedor y cocina), a la DERECHA el pasillo del
-    // baño y, unos pasos más a la derecha, la escalera.
-    // tentativa: true → el cuarto existe pero no se sabe bien dónde queda.
+    // Escalera en U: se entra desde el pasillo por el norte, baja/sube hacia la calle (sur), gira en el
+    // descanso y vuelve hacia el norte. El hueco atraviesa la losa (la señal pasa mejor por ahí).
+    stairs: [{ id: "esc", x: 6.2, y: 6.7, w: 2.4, h: 3.3, tipo: "U", desde: "pb", hasta: "pa" }],
+    // La CALLE está ABAJO (sur). Entrás por la puerta negra, 3 pasos al frente:
+    //   izquierda → primer living · derecha → pasillo con baño · más a la derecha, casi atrás → escalera
+    //   al frente y a la derecha → living principal (sillón, tele, router) → mesa/cocina → lavadero
+    //   pasillo: puerta del lavadero (junto a la heladera) … al final, a la derecha, cuarto de Baby
     rooms: [
-      // ── Planta baja · lado izquierdo (oeste): living → comedor → cocina ──
-      { id: "pb_liv", floor: "pb", name: "Living", x: 0, y: 8, w: 4.6, h: 5, estado: "visto", color: "#E9EEFB" },
-      { id: "pb_com", floor: "pb", name: "Comedor", x: 0, y: 4.6, w: 4.6, h: 3.4, estado: "visto", color: "#FFE7DF" },
-      { id: "pb_coc", floor: "pb", name: "Cocina", x: 0, y: 0, w: 4.6, h: 4.6, estado: "visto", color: "#FFF1D6" },
-      // ── Planta baja · lado derecho (este): entrada, escalera, pasillo con baño ──
-      { id: "pb_ent", floor: "pb", name: "Entrada", x: 4.6, y: 10, w: 2.4, h: 3, estado: "visto", color: "#FBEBD3" },
-      { id: "pb_esc", floor: "pb", name: "Escalera", x: 7, y: 10, w: 2, h: 3, estado: "visto", color: "#F0E4D6" },
-      { id: "pb_pas", floor: "pb", name: "Pasillo", x: 4.6, y: 0, w: 1.2, h: 10, estado: "visto", color: "#F3EEE8" },
-      { id: "pb_cua", floor: "pb", name: "Cuarto (\xBFescritorio?)", x: 5.8, y: 7.5, w: 3.2, h: 2.5, estado: "parcial", tentativa: true, color: "#EDEDED" },
-      { id: "pb_ban", floor: "pb", name: "Ba\xF1o", x: 5.8, y: 5, w: 3.2, h: 2.5, estado: "visto", color: "#E6F4EC" },
-      { id: "pb_dep", floor: "pb", name: "Dep\xF3sito", x: 5.8, y: 2.8, w: 3.2, h: 2.2, estado: "visto", tentativa: true, color: "#F6EBDD" },
-      { id: "pb_lav", floor: "pb", name: "Lavadero", x: 5.8, y: 0, w: 3.2, h: 2.8, estado: "visto", tentativa: true, color: "#E3F1F6" },
-      // ── Planta alta (ubicaciones tentativas, salvo la escalera) ──
-      { id: "pa_norte", floor: "pa", name: "Sin mapear", x: 0, y: 0, w: 9, h: 3, estado: "sin_mapear" },
-      { id: "pa_ban", floor: "pa", name: "Ba\xF1o principal", x: 0, y: 3, w: 2.4, h: 3, estado: "visto", tentativa: true, color: "#E6F4EC" },
-      { id: "pa_vest", floor: "pa", name: "Vestidor", x: 2.4, y: 3, w: 2.2, h: 3, estado: "visto", tentativa: true, color: "#EFE6F4" },
-      { id: "pa_prin", floor: "pa", name: "Dormitorio principal", x: 0, y: 6, w: 4.6, h: 3, estado: "visto", tentativa: true, color: "#FBEBD3" },
-      { id: "pa_dorm", floor: "pa", name: "Dormitorio azul", x: 0, y: 9, w: 4.6, h: 4, estado: "visto", tentativa: true, color: "#DCEBFA" },
-      { id: "pa_pas", floor: "pa", name: "Pasillo", x: 4.6, y: 3, w: 1.2, h: 10, estado: "visto", tentativa: true, color: "#F3EEE8" },
-      { id: "pa_b", floor: "pa", name: "Cuarto B", x: 5.8, y: 3, w: 3.2, h: 3.5, estado: "sin_recorrer", tentativa: true },
-      { id: "pa_a", floor: "pa", name: "Cuarto A", x: 5.8, y: 6.5, w: 3.2, h: 3.5, estado: "sin_recorrer", tentativa: true },
-      { id: "pa_rel", floor: "pa", name: "Rellano / escritorio", x: 5.8, y: 10, w: 1.2, h: 3, estado: "parcial", tentativa: true, color: "#FFF1D6" },
-      { id: "pa_esc", floor: "pa", name: "Escalera", x: 7, y: 10, w: 2, h: 3, estado: "visto", color: "#F0E4D6" }
+      // ── Planta baja · franja de atrás (norte) ──
+      { id: "pb_liv", floor: "pb", name: "Living principal", x: 0, y: 0, w: 6.2, h: 5.5, estado: "visto", color: "#E9EEFB" },
+      { id: "pb_com", floor: "pb", name: "Comedor", x: 6.2, y: 0, w: 2.4, h: 5.5, estado: "visto", color: "#FFE7DF" },
+      { id: "pb_coc", floor: "pb", name: "Cocina", x: 8.6, y: 0, w: 2.4, h: 5.5, estado: "visto", color: "#FFF1D6" },
+      { id: "pb_lav", floor: "pb", name: "Lavadero", x: 11, y: 0, w: 2, h: 5.5, estado: "visto", color: "#E3F1F6" },
+      // ── Planta baja · franja del frente (sur) ──
+      { id: "pb_lvc", floor: "pb", name: "Primer living", x: 0, y: 5.5, w: 3.6, h: 4.5, estado: "visto", color: "#F3E9F7" },
+      { id: "pb_ent", floor: "pb", name: "Entrada", x: 3.6, y: 5.5, w: 2.6, h: 4.5, estado: "visto", color: "#FBEBD3" },
+      { id: "pb_pas", floor: "pb", name: "Pasillo", x: 6.2, y: 5.5, w: 6.8, h: 1.2, estado: "visto", color: "#F3EEE8" },
+      { id: "pb_esc", floor: "pb", name: "Escalera (U)", x: 6.2, y: 6.7, w: 2.4, h: 3.3, estado: "visto", color: "#F0E4D6" },
+      { id: "pb_ban", floor: "pb", name: "Ba\xF1o", x: 8.6, y: 6.7, w: 1.8, h: 3.3, estado: "visto", tentativa: true, color: "#E6F4EC" },
+      { id: "pb_bby", floor: "pb", name: "Cuarto de Baby", x: 10.4, y: 6.7, w: 2.6, h: 3.3, estado: "visto", color: "#FDE9EF" },
+      // ── Planta alta ──
+      { id: "pa_bpr", floor: "pa", name: "Ba\xF1o principal (jacuzzi)", x: 0, y: 0, w: 3.4, h: 4.5, estado: "visto", tentativa: true, color: "#E6F4EC" },
+      { id: "pa_vest", floor: "pa", name: "Vestidor", x: 3.4, y: 0, w: 2.8, h: 4.5, estado: "visto", tentativa: true, color: "#EFE6F4" },
+      { id: "pa_prin", floor: "pa", name: "Cuarto grande (mam\xE1)", x: 0, y: 4.5, w: 6.2, h: 5.5, estado: "visto", color: "#FBEBD3" },
+      { id: "pa_sm", floor: "pa", name: "Sin mapear", x: 6.2, y: 0, w: 2.4, h: 4.5, estado: "sin_mapear" },
+      { id: "pa_rel", floor: "pa", name: "Rellano / escritorio", x: 6.2, y: 4.5, w: 2.4, h: 2.2, estado: "parcial", color: "#FFF1D6" },
+      { id: "pa_esc", floor: "pa", name: "Escalera (U)", x: 6.2, y: 6.7, w: 2.4, h: 3.3, estado: "visto", color: "#F0E4D6" },
+      { id: "pa_bn", floor: "pa", name: "Ba\xF1o (pasillo)", x: 8.6, y: 0, w: 1.8, h: 4.5, estado: "sin_recorrer", tentativa: true },
+      { id: "pa_pas", floor: "pa", name: "Pasillo", x: 8.6, y: 4.5, w: 1.8, h: 1.2, estado: "visto", tentativa: true, color: "#F3EEE8" },
+      { id: "pa_her", floor: "pa", name: "Cuarto de mi hermana", x: 10.4, y: 0, w: 2.6, h: 5.7, estado: "sin_recorrer" },
+      { id: "pa_mio", floor: "pa", name: "Mi cuarto (azul)", x: 8.6, y: 5.7, w: 4.4, h: 4.3, estado: "visto", color: "#DCEBFA" }
     ],
     // o: 'h' = la puerta está en una pared horizontal (ocupa un tramo en x); 'v' = pared vertical (tramo en y)
     // swing: hacia qué lado abre la hoja (+1 / −1 sobre el eje perpendicular)
     doors: [
       // PB
-      { id: "d_front", floor: "pb", x: 5.4, y: 13, o: "h", w: 1, estado: "cerrada", tipo: "principal", swing: -1, nombre: "Puerta negra de entrada" },
-      { id: "a_liv", floor: "pb", x: 4.6, y: 11.5, o: "v", w: 2, estado: "arco", nombre: "Entrada \u2194 living (con biombo)" },
-      { id: "a_pas", floor: "pb", x: 5.2, y: 10, o: "h", w: 1.2, estado: "arco", nombre: "Entrada \u2194 pasillo" },
-      { id: "a_esc", floor: "pb", x: 7, y: 11.5, o: "v", w: 1.8, estado: "arco", nombre: "Entrada \u2194 escalera" },
-      { id: "a_com", floor: "pb", x: 4.6, y: 6.3, o: "v", w: 1.4, estado: "arco", nombre: "Pasillo \u2194 comedor" },
-      { id: "d_coc", floor: "pb", x: 4.6, y: 2.3, o: "v", w: 0.8, estado: "abierta", swing: -1, nombre: "Pasillo \u2194 cocina" },
-      { id: "d_patio", floor: "pb", x: 2.3, y: 0, o: "h", w: 1.6, estado: "cerrada", tipo: "vidrio", swing: 1, nombre: "Salida al patio" },
-      { id: "d_lav", floor: "pb", x: 5.8, y: 1.4, o: "v", w: 0.8, estado: "abierta", swing: 1, nombre: "Lavadero" },
-      { id: "d_dep", floor: "pb", x: 5.8, y: 3.9, o: "v", w: 0.8, estado: "abierta", swing: 1, nombre: "Dep\xF3sito" },
-      { id: "d_ban", floor: "pb", x: 5.8, y: 6.2, o: "v", w: 0.8, estado: "abierta", swing: 1, nombre: "Ba\xF1o" },
-      { id: "d_cua", floor: "pb", x: 5.8, y: 8.7, o: "v", w: 0.8, estado: "abierta", swing: 1, nombre: "Cuarto (\xBFescritorio?)" },
+      { id: "d_front", floor: "pb", x: 4.9, y: 10, o: "h", w: 1, estado: "cerrada", tipo: "principal", swing: -1, nombre: "Puerta negra de entrada" },
+      { id: "a_lvc", floor: "pb", x: 3.6, y: 7.7, o: "v", w: 2, estado: "arco", nombre: "Entrada \u2194 primer living (con biombo)" },
+      { id: "a_liv", floor: "pb", x: 4.9, y: 5.5, o: "h", w: 2, estado: "arco", nombre: "Entrada \u2194 living principal" },
+      { id: "a_pas", floor: "pb", x: 6.2, y: 6.1, o: "v", w: 1, estado: "arco", nombre: "Entrada \u2194 pasillo" },
+      { id: "a_esc", floor: "pb", x: 6.2, y: 8.4, o: "v", w: 1.6, estado: "arco", nombre: "Entrada \u2194 escalera" },
+      { id: "a_esc2", floor: "pb", x: 7.4, y: 6.7, o: "h", w: 1.2, estado: "arco", nombre: "Pasillo \u2194 escalera" },
+      { id: "a_com", floor: "pb", x: 6.2, y: 2.75, o: "v", w: 3, estado: "arco", nombre: "Living \u2194 comedor" },
+      { id: "a_coc", floor: "pb", x: 8.6, y: 2.75, o: "v", w: 3, estado: "arco", nombre: "Comedor \u2194 cocina" },
+      { id: "a_pcoc", floor: "pb", x: 9.6, y: 5.5, o: "h", w: 1, estado: "arco", nombre: "Pasillo \u2194 cocina (junto a la heladera)" },
+      { id: "d_lav", floor: "pb", x: 11.8, y: 5.5, o: "h", w: 0.8, estado: "abierta", swing: -1, nombre: "Lavadero" },
+      { id: "d_ban", floor: "pb", x: 9.4, y: 6.7, o: "h", w: 0.8, estado: "abierta", swing: 1, nombre: "Ba\xF1o" },
+      { id: "d_bby", floor: "pb", x: 11.8, y: 6.7, o: "h", w: 0.8, estado: "abierta", swing: 1, nombre: "Cuarto de Baby" },
+      { id: "d_patio", floor: "pb", x: 4.5, y: 0, o: "h", w: 1.6, estado: "cerrada", tipo: "vidrio", swing: 1, nombre: "Salida al patio" },
       // PA
-      { id: "a_rel", floor: "pa", x: 7, y: 11.5, o: "v", w: 1.4, estado: "arco", nombre: "Escalera \u2194 rellano" },
-      { id: "a_rel2", floor: "pa", x: 5.8, y: 11.5, o: "v", w: 1.4, estado: "arco", nombre: "Rellano \u2194 pasillo" },
-      { id: "d_prin", floor: "pa", x: 4.6, y: 7.5, o: "v", w: 0.9, estado: "abierta", swing: -1, nombre: "Dormitorio principal" },
-      { id: "d_dorm", floor: "pa", x: 4.6, y: 11, o: "v", w: 0.9, estado: "abierta", swing: -1, nombre: "Dormitorio azul" },
-      { id: "d_vest", floor: "pa", x: 3.5, y: 6, o: "h", w: 0.8, estado: "abierta", swing: -1, nombre: "Vestidor" },
-      { id: "d_banpa", floor: "pa", x: 1.2, y: 6, o: "h", w: 0.8, estado: "abierta", swing: -1, nombre: "Ba\xF1o principal" },
-      { id: "d_a", floor: "pa", x: 5.8, y: 8.2, o: "v", w: 0.8, estado: "cerrada", swing: 1, cierra: "pa_a", nombre: "Puerta cuarto A" },
-      { id: "d_b", floor: "pa", x: 5.8, y: 4.7, o: "v", w: 0.8, estado: "cerrada", swing: 1, cierra: "pa_b", nombre: "Puerta cuarto B" }
+      { id: "a_rel", floor: "pa", x: 7.4, y: 6.7, o: "h", w: 1.6, estado: "arco", nombre: "Escalera \u2194 rellano" },
+      { id: "a_rel2", floor: "pa", x: 8.6, y: 5.1, o: "v", w: 1, estado: "arco", nombre: "Rellano \u2194 pasillo" },
+      { id: "d_prin", floor: "pa", x: 6.2, y: 5.6, o: "v", w: 0.9, estado: "abierta", swing: -1, nombre: "Cuarto grande" },
+      { id: "d_vest", floor: "pa", x: 4.8, y: 4.5, o: "h", w: 0.8, estado: "abierta", swing: -1, nombre: "Vestidor" },
+      { id: "d_bpr", floor: "pa", x: 1.7, y: 4.5, o: "h", w: 0.8, estado: "abierta", swing: -1, nombre: "Ba\xF1o principal" },
+      { id: "d_bn", floor: "pa", x: 9.5, y: 4.5, o: "h", w: 0.8, estado: "cerrada", swing: -1, cierra: "pa_bn", nombre: "Puerta del ba\xF1o (contra la pared)" },
+      { id: "d_her", floor: "pa", x: 10.4, y: 5.1, o: "v", w: 0.8, estado: "cerrada", swing: 1, cierra: "pa_her", nombre: "Puerta cuarto de mi hermana (de frente)" },
+      { id: "d_mio", floor: "pa", x: 9.5, y: 5.7, o: "h", w: 0.8, estado: "abierta", swing: 1, nombre: "Mi cuarto" }
     ],
     windows: [
-      { floor: "pb", x: 0, y: 10.5, o: "v", w: 1.6 },
-      { floor: "pb", x: 9, y: 1.4, o: "v", w: 1 },
-      { floor: "pb", x: 9, y: 6.2, o: "v", w: 0.6 },
-      { floor: "pa", x: 0, y: 11, o: "v", w: 1.6 },
-      { floor: "pa", x: 0, y: 7.5, o: "v", w: 1.6 },
-      { floor: "pa", x: 0, y: 4.5, o: "v", w: 0.8 }
+      { floor: "pb", x: 1.6, y: 0, o: "h", w: 1.2 },
+      { floor: "pb", x: 9.8, y: 0, o: "h", w: 1.4 },
+      { floor: "pb", x: 13, y: 2.7, o: "v", w: 1 },
+      { floor: "pb", x: 0, y: 7.7, o: "v", w: 1.4 },
+      { floor: "pa", x: 13, y: 8, o: "v", w: 1.6 },
+      { floor: "pa", x: 0, y: 7.5, o: "v", w: 1.6 }
     ],
     // muebles: x,y = esquina NO; w = ancho (x), d = fondo (y), h = alto, z = elevación
     furniture: [
-      // PB · living / comedor / cocina
-      { floor: "pb", tipo: "sofa", label: "Sof\xE1", x: 1, y: 9.2, w: 3, d: 0.95, h: 0.8 },
-      { floor: "pb", tipo: "mesa", label: "Ratona", x: 1.6, y: 10.7, w: 1.3, d: 0.7, h: 0.4 },
-      { floor: "pb", tipo: "mueble", label: "Mueble TV", x: 1, y: 12.45, w: 2.4, d: 0.4, h: 0.5 },
-      { floor: "pb", tipo: "tv", label: "TV", x: 1.4, y: 12.8, w: 1.6, d: 0.08, h: 0.8, z: 0.7 },
-      { floor: "pb", tipo: "mueble", label: "Secretaire", x: 3.9, y: 8.3, w: 0.5, d: 0.6, h: 1 },
-      { floor: "pb", tipo: "biombo", label: "Biombo", x: 4.25, y: 10.6, w: 0.1, d: 1.8, h: 1.7 },
-      { floor: "pb", tipo: "mesa", label: "Mesa", x: 1.2, y: 5.5, w: 2.2, d: 1, h: 0.75 },
-      { floor: "pb", tipo: "silla", x: 0.8, y: 5.6, w: 0.45, d: 0.45, h: 0.9 },
-      { floor: "pb", tipo: "silla", x: 0.8, y: 6.2, w: 0.45, d: 0.45, h: 0.9 },
-      { floor: "pb", tipo: "silla", x: 3.5, y: 5.6, w: 0.45, d: 0.45, h: 0.9 },
-      { floor: "pb", tipo: "silla", x: 3.5, y: 6.2, w: 0.45, d: 0.45, h: 0.9 },
-      { floor: "pb", tipo: "mesada", label: "Mesada", x: 0.05, y: 0.9, w: 0.6, d: 2.6, h: 0.9 },
-      { floor: "pb", tipo: "heladera", label: "Heladera", x: 3.8, y: 3.7, w: 0.7, d: 0.7, h: 1.8 },
-      // PB · lado derecho
-      { floor: "pb", tipo: "lavamanos", label: "Lavamanos", x: 6, y: 5.1, w: 1.4, d: 0.55, h: 0.85 },
-      { floor: "pb", tipo: "inodoro", label: "Inodoro", x: 8.3, y: 5.4, w: 0.4, d: 0.6, h: 0.4 },
-      { floor: "pb", tipo: "electro", label: "Lavarropas", x: 8.2, y: 0.4, w: 0.6, d: 0.6, h: 0.85 },
-      { floor: "pb", tipo: "cajas", label: "Cajas", x: 8, y: 3, w: 0.8, d: 1.6, h: 0.9 },
+      // PB · living principal (TV contra la pared oeste, sillón de frente)
+      { floor: "pb", tipo: "mueble", label: "Mueble TV", x: 0.1, y: 1.5, w: 0.5, d: 2.2, h: 0.5 },
+      { floor: "pb", tipo: "tv", label: "TV", x: 0.05, y: 1.8, w: 0.08, d: 1.6, h: 0.8, z: 0.7 },
+      { floor: "pb", tipo: "sofa", label: "Sill\xF3n", x: 2.4, y: 1.2, w: 0.95, d: 3.2, h: 0.8 },
+      { floor: "pb", tipo: "mesa", label: "Ratona", x: 1.1, y: 1.9, w: 0.9, d: 1.3, h: 0.4 },
+      // comedor / cocina
+      { floor: "pb", tipo: "mesa", label: "Mesa", x: 6.6, y: 1.9, w: 1.8, d: 1.1, h: 0.75 },
+      { floor: "pb", tipo: "silla", x: 6.7, y: 1.4, w: 0.45, d: 0.45, h: 0.9 },
+      { floor: "pb", tipo: "silla", x: 7.7, y: 1.4, w: 0.45, d: 0.45, h: 0.9 },
+      { floor: "pb", tipo: "silla", x: 6.7, y: 3.1, w: 0.45, d: 0.45, h: 0.9 },
+      { floor: "pb", tipo: "silla", x: 7.7, y: 3.1, w: 0.45, d: 0.45, h: 0.9 },
+      { floor: "pb", tipo: "mesada", label: "Mesada", x: 8.8, y: 0.05, w: 2.1, d: 0.6, h: 0.9 },
+      { floor: "pb", tipo: "heladera", label: "Heladera", x: 10.2, y: 4.75, w: 0.7, d: 0.7, h: 1.8 },
+      { floor: "pb", tipo: "electro", label: "Lavarropas", x: 12.2, y: 0.4, w: 0.6, d: 0.6, h: 0.85 },
+      // entrada: biombo, y bajo la escalera el secretaire y el sillón blanco
+      { floor: "pb", tipo: "biombo", label: "Biombo", x: 3.5, y: 6.7, w: 0.1, d: 2, h: 1.7 },
+      { floor: "pb", tipo: "mueble", label: "Secretaire", x: 5.55, y: 8.3, w: 0.5, d: 0.6, h: 1 },
+      { floor: "pb", tipo: "sofa", label: "Sill\xF3n blanco", x: 5.3, y: 9.1, w: 0.75, d: 0.75, h: 0.8 },
+      // primer living
+      { floor: "pb", tipo: "sofa", label: "Sill\xF3n", x: 0.4, y: 7.4, w: 2, d: 0.9, h: 0.8 },
+      { floor: "pb", tipo: "mueble", label: "Biblioteca", x: 0.1, y: 5.7, w: 2.4, d: 0.4, h: 1.6 },
+      // baño / cuarto de Baby
+      { floor: "pb", tipo: "lavamanos", label: "Lavamanos", x: 8.7, y: 7, w: 0.9, d: 0.5, h: 0.85 },
+      { floor: "pb", tipo: "inodoro", label: "Inodoro", x: 9.9, y: 8.8, w: 0.4, d: 0.6, h: 0.4 },
+      { floor: "pb", tipo: "cajas", label: "Colch\xF3n / cajas", x: 10.6, y: 7.2, w: 1.8, d: 0.9, h: 0.9 },
       // PA
-      { floor: "pa", tipo: "cama", label: "Cama", x: 0.4, y: 10, w: 0.95, d: 1.9, h: 0.5 },
-      { floor: "pa", tipo: "mesa", label: "Escritorio PC", x: 2, y: 12.3, w: 2.4, d: 0.6, h: 0.75 },
-      { floor: "pa", tipo: "cama", label: "Cama", x: 0.4, y: 6.3, w: 1.6, d: 2, h: 0.5 },
-      { floor: "pa", tipo: "mueble", label: "Escritorio + TV", x: 3, y: 6.2, w: 0.5, d: 2.4, h: 0.8 },
-      { floor: "pa", tipo: "jacuzzi", label: "Jacuzzi", x: 0.2, y: 3.2, w: 1.6, d: 1.6, h: 0.6 },
-      { floor: "pa", tipo: "ropa", label: "Ropa", x: 2.5, y: 3.1, w: 2, d: 0.8, h: 1.8 },
-      { floor: "pa", tipo: "mesa", label: "Escritorio", x: 5.85, y: 12.3, w: 1, d: 0.6, h: 0.75 }
+      { floor: "pa", tipo: "mesa", label: "Escritorio", x: 6.3, y: 4.6, w: 1.4, d: 0.6, h: 0.75 },
+      { floor: "pa", tipo: "cama", label: "Cama", x: 11.9, y: 6, w: 0.95, d: 1.9, h: 0.5 },
+      { floor: "pa", tipo: "mesa", label: "Escritorio PC", x: 9, y: 9.3, w: 2, d: 0.6, h: 0.75 },
+      { floor: "pa", tipo: "cama", label: "Cama", x: 1.2, y: 6, w: 1.6, d: 2, h: 0.5 },
+      { floor: "pa", tipo: "mueble", label: "Escritorio + TV", x: 4.9, y: 5.6, w: 0.6, d: 2.8, h: 0.8 },
+      { floor: "pa", tipo: "jacuzzi", label: "Jacuzzi", x: 0.2, y: 0.3, w: 1.8, d: 1.8, h: 0.6 },
+      { floor: "pa", tipo: "ropa", label: "Ropa", x: 3.6, y: 0.2, w: 2.4, d: 0.8, h: 1.8 }
     ],
     // dispositivos: z = altura sobre el piso; tx = potencia de transmisión (dBm)
     // tipo: router | repetidor | ap  → emiten Wi-Fi;  otro → solo se dibuja (cámara, sensor, etc.)
     devices: [
-      { id: "router", tipo: "router", nombre: "Router principal", corto: "Router", floor: "pb", x: 3.9, y: 12.3, z: 0.15, tx: 20, nota: "Abajo, en el piso del living junto a la pared con los cables (zona del TV)." },
-      { id: "rep_pb", tipo: "repetidor", nombre: "Repetidor PB", corto: "Rep. PB", floor: "pb", x: 2.95, y: 12.3, z: 0.15, tx: 17, nota: "En el video se lo ve en la mano junto al router: confirmar d\xF3nde queda." },
-      { id: "rep_pa", tipo: "repetidor", nombre: "Repetidor PA", corto: "Rep. PA", floor: "pa", x: 6.35, y: 12.6, z: 0.8, tx: 17, nota: "Sobre el escritorio con papeles, arriba de la escalera." }
+      { id: "router", tipo: "router", nombre: "Router principal", corto: "Router", floor: "pb", x: 0.4, y: 3.1, z: 0.55, tx: 20, nota: "Arriba del mueble de la tele, en el living principal (video 1:07\u20131:10)." },
+      { id: "rep_pb", tipo: "repetidor", nombre: "Repetidor PB", corto: "Rep. PB", floor: "pb", x: 0.4, y: 2.1, z: 0.55, tx: 17, nota: "Tambi\xE9n sobre el mueble de la tele, al lado del router." },
+      { id: "rep_pa", tipo: "repetidor", nombre: "Repetidor PA", corto: "Rep. PA", floor: "pa", x: 7.9, y: 4.85, z: 0.8, tx: 17, nota: "Sobre el escritorio del rellano, apenas se sube la escalera." }
     ]
   };
 
@@ -324,7 +333,7 @@
       const st2 = api.st(), L = st2.layers, { w, h } = data_default.footprint;
       const rooms = data_default.rooms.filter((r) => r.floor === fid);
       let s = `<svg viewBox="-0.6 -0.6 ${w + 1.2} ${h + 1.2}" data-floor="${fid}" xmlns="http://www.w3.org/2000/svg">`;
-      s += `<defs><pattern id="hatch-${fid}" width=".3" height=".3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".3" height=".3" fill="#ece7f7"/><line x1="0" y1="0" x2="0" y2=".3" stroke="#b9aee0" stroke-width=".09"/></pattern><pattern id="hatch2-${fid}" width=".3" height=".3" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width=".3" height=".3" fill="#f4f4f4"/><line x1="0" y1="0" x2="0" y2=".3" stroke="#d6d6d6" stroke-width=".06"/></pattern></defs>`;
+      s += `<defs><marker id="arr" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0,0L4,2L0,4z" fill="#8b6b4a"/></marker><pattern id="hatch-${fid}" width=".3" height=".3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".3" height=".3" fill="#ece7f7"/><line x1="0" y1="0" x2="0" y2=".3" stroke="#b9aee0" stroke-width=".09"/></pattern><pattern id="hatch2-${fid}" width=".3" height=".3" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width=".3" height=".3" fill="#f4f4f4"/><line x1="0" y1="0" x2="0" y2=".3" stroke="#d6d6d6" stroke-width=".06"/></pattern></defs>`;
       s += `<rect x="-0.6" y="-0.6" width="${w + 1.2}" height="${h + 1.2}" fill="#FBF7F1"/>`;
       if (L.habitaciones) for (const r of rooms) {
         const fill = r.estado === "sin_recorrer" ? `url(#hatch-${fid})` : r.estado === "sin_mapear" ? `url(#hatch2-${fid})` : r.color || "#fff";
@@ -333,13 +342,14 @@
       if (L.senal) s += `<image id="heat-${fid}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" opacity=".72" style="pointer-events:none"/>`;
       for (const r of rooms) if (r.tentativa) s += `<rect x="${r.x + 0.06}" y="${r.y + 0.06}" width="${r.w - 0.12}" height="${r.h - 0.12}" fill="none" stroke="#e0902b" stroke-width=".05" stroke-dasharray=".2 .12" style="pointer-events:none"/>`;
       for (const t of data_default.stairs) {
-        const n = 10;
-        s += `<g opacity=".55">`;
-        for (let i = 0; i <= n; i++) {
-          const yy = t.y + t.h * i / n;
-          s += `<line x1="${t.x + 0.15}" y1="${yy}" x2="${t.x + t.w - 0.15}" y2="${yy}" stroke="#8b6b4a" stroke-width=".03"/>`;
+        const n = 8, L2 = t.h - 1, hw = t.w / 2;
+        s += `<g opacity=".7" stroke="#8b6b4a" stroke-width=".035"><rect x="${t.x + 0.1}" y="${t.y + 0.1}" width="${t.w - 0.2}" height="${t.h - 0.2}" fill="none"/><line x1="${t.x + hw}" y1="${t.y + 0.1}" x2="${t.x + hw}" y2="${t.y + L2}"/>`;
+        for (let i = 1; i < n; i++) {
+          const yy = t.y + 0.1 + (L2 - 0.1) * i / n;
+          s += `<line x1="${t.x + 0.1}" y1="${yy}" x2="${t.x + t.w - 0.1}" y2="${yy}"/>`;
         }
-        s += `</g>`;
+        s += `<line x1="${t.x + 0.1}" y1="${t.y + L2}" x2="${t.x + t.w - 0.1}" y2="${t.y + L2}"/></g>`;
+        s += `<path d="M${t.x + hw / 2},${t.y + 0.4} L${t.x + hw / 2},${t.y + L2 + 0.35} Q${t.x + hw},${t.y + t.h - 0.15} ${t.x + hw * 1.5},${t.y + L2 + 0.35} L${t.x + hw * 1.5},${t.y + 0.5}" fill="none" stroke="#8b6b4a" stroke-width=".05" marker-end="url(#arr)" opacity=".8"/>`;
       }
       if (L.muebles) for (const f of data_default.furniture.filter((f2) => f2.floor === fid)) {
         s += `<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.d}" rx=".06" fill="${COL[f.tipo] || "#ccc"}" fill-opacity=".85" stroke="#8a7f72" stroke-width=".02"/>`;
@@ -30434,7 +30444,7 @@ void main() {
     root.appendChild(renderer.domElement);
     const scene = new Scene();
     const camera = new PerspectiveCamera(42, 1, 0.1, 200);
-    camera.position.set(0, 13.5, 17);
+    camera.position.set(0, 13, 16);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 1.6, 0);
     controls.enableDamping = true;
@@ -30491,11 +30501,14 @@ void main() {
           }
         }
         if (f.id === "pb") for (const s of data_default.stairs) {
-          const n = 14, rise = data_default.floors[1].z / n;
+          const n = 8, L2 = s.h - 1, dd = (L2 - 0.1) / n, rise = data_default.floors[1].z / 2 / n, w1 = s.w / 2 - 0.15, sm = mat(11569762);
           for (let i = 0; i < n; i++) {
-            const hh = rise * (i + 1), dd = s.h / n;
-            g.add(box(s.w - 0.3, hh, dd, mat(11569762), X(s.x + s.w / 2), hh / 2, Z(s.y + s.h - dd * (i + 0.5))));
+            const h1 = rise * (i + 1), yc = s.y + 0.1 + dd * (i + 0.5);
+            g.add(box(w1, h1, dd, sm, X(s.x + 0.1 + w1 / 2), h1 / 2, Z(yc)));
+            const h2 = data_default.floors[1].z / 2 + rise * (i + 1), yc2 = s.y + L2 - 0.1 - dd * (i + 0.5) + 0.1;
+            g.add(box(w1, h2, dd, sm, X(s.x + s.w - 0.1 - w1 / 2), h2 / 2, Z(yc2)));
           }
+          g.add(box(s.w - 0.2, data_default.floors[1].z / 2, 0.9, mat(12753520), X(s.x + s.w / 2), data_default.floors[1].z / 4, Z(s.y + s.h - 0.55)));
         }
         for (const w of WALLS[f.id]) {
           const t = w.ext ? 0.18 : 0.12, len = Math.hypot(w.x2 - w.x1, w.y2 - w.y1);

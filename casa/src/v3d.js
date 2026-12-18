@@ -21,7 +21,7 @@ export function createView3D(root, api) {
   root.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-  camera.position.set(0, 13.5, 17);
+  camera.position.set(0, 13, 16);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 1.6, 0); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49;
   controls.update();
@@ -61,10 +61,16 @@ export function createView3D(root, api) {
           sp.position.set(X(r.x + r.w / 2), 0.35, Z(r.y + r.h / 2)); const k = Math.min(1, r.w / 3); sp.scale.multiplyScalar(Math.max(.55, k)); g.add(sp);
         }
       }
-      // escalera (bloque escalonado que sube hasta la planta alta)
+      // escalera en U: tramo 1 (oeste) sube hacia el sur hasta el descanso; tramo 2 (este) vuelve al norte
       if (f.id === 'pb') for (const s of D.stairs) {
-        const n = 14, rise = (D.floors[1].z) / n;
-        for (let i = 0; i < n; i++) { const hh = rise * (i + 1), dd = s.h / n; g.add(box(s.w - 0.3, hh, dd, mat(0xb08a62), X(s.x + s.w / 2), hh / 2, Z(s.y + s.h - dd * (i + 0.5)))); }
+        const n = 8, L = s.h - 1.0, dd = (L - 0.1) / n, rise = D.floors[1].z / 2 / n, w1 = s.w / 2 - 0.15, sm = mat(0xb08a62);
+        for (let i = 0; i < n; i++) {
+          const h1 = rise * (i + 1), yc = s.y + 0.1 + dd * (i + 0.5);
+          g.add(box(w1, h1, dd, sm, X(s.x + 0.1 + w1 / 2), h1 / 2, Z(yc)));
+          const h2 = D.floors[1].z / 2 + rise * (i + 1), yc2 = s.y + L - 0.1 - dd * (i + 0.5) + 0.1;
+          g.add(box(w1, h2, dd, sm, X(s.x + s.w - 0.1 - w1 / 2), h2 / 2, Z(yc2)));
+        }
+        g.add(box(s.w - 0.2, D.floors[1].z / 2, 0.9, mat(0xc29a70), X(s.x + s.w / 2), D.floors[1].z / 4, Z(s.y + s.h - 0.55)));
       }
       // paredes
       for (const w of WALLS[f.id]) {
