@@ -1,6 +1,6 @@
 {
   "name": "plano-casa",
   "private": true,
-  "scripts": { "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=app.js" },
+  "scripts": { "build": "esbuild src/main.js --bundle --format=iife --outfile=app.js" },
   "devDependencies": { "esbuild": "^0.28.2", "three": "^0.187.0" }
 }
